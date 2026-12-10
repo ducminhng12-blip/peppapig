@@ -156,6 +156,27 @@ footer .copy{text-align:center;opacity:.8}
 .tbtns a{display:flex;align-items:center;justify-content:center}
 .tbtns a.guide{flex:1.7}
 .tbtns a:hover{opacity:.9}
+
+/* plugin đồng bộ XML */
+.btn-plugin{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.btn-plugin:hover{border-color:var(--blue);color:var(--blue)}
+#plugbox{position:fixed;inset:0;background:rgba(10,12,20,.75);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+#plugbox.on{display:flex}
+.plugcard{background:var(--bg);color:var(--ink);border-radius:var(--radius);padding:28px 26px 24px;max-width:520px;width:100%;position:relative;max-height:94vh;overflow:auto;text-align:left}
+#plugclose{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.8rem;color:var(--muted);cursor:pointer;line-height:1}
+.plugcard h3{font-size:1.35rem;margin:0 0 4px;padding-right:24px}
+.plugcard .opt{display:inline-block;background:var(--pink-soft);color:var(--pink-deep);font-weight:700;font-size:.82rem;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.plugcard .plead{margin:0 0 16px;color:var(--muted)}
+.plugcard h4{font-size:1rem;margin:18px 0 8px}
+.plugcard ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.plugcard li{position:relative;padding-left:28px;color:var(--muted);font-size:.97rem}
+.plugcard li b{color:var(--ink)}
+.plugcard li::before{content:"✔";position:absolute;left:0;top:0;color:var(--ok);font-weight:800}
+.plugcard ul.need li::before{content:"●";color:var(--blue);font-size:.8rem;top:.2em}
+.plugcard .pnote{margin:18px 0 0;padding:12px 14px;background:var(--bg-alt);border-radius:12px;font-size:.92rem;color:var(--muted)}
+.plugcard .pact{margin-top:20px;text-align:center}
+.plugcard .pact .btn{width:100%;justify-content:center}
+.plugcard .psmall{margin:10px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -187,6 +208,7 @@ footer .copy{text-align:center;opacity:.8}
       <div class="cta">
         <a class="btn btn-primary" href="#tai-ve">⬇ Tải về dùng thử</a>
         <a class="btn btn-ghost" href="#bang-gia">Xem bảng giá</a>
+        <button type="button" class="btn btn-plugin plugin-open">⬇ Plugin đồng bộ XML</button>
       </div>
       <p class="note">Chạy trên Windows 7 trở lên · Mật khẩu của bạn chỉ nằm trên máy của bạn</p>
     </div>
@@ -335,6 +357,7 @@ footer .copy{text-align:center;opacity:.8}
     <div class="dl-box">
       <a class="btn btn-primary" id="dl-btn" href="https://github.com/ducminhng12-blip/ccmscnnk/releases/download/2.1.38/PeqqaSetup.exe">Tải Peqqa</a>
       <p class="req">Yêu cầu: Windows 7 trở lên · Kết nối Internet</p>
+      <p style="margin-top:18px"><button type="button" class="btn btn-plugin plugin-open">🔄 Plugin đồng bộ XML (tùy chọn)</button></p>
     </div>
   </div>
 </section>
@@ -416,6 +439,33 @@ footer .copy{text-align:center;opacity:.8}
     <a class="btn btn-zalo" href="https://zalo.me/0563520805" target="_blank" rel="noopener">💬 Nhắn Zalo xác nhận</a>
   </div>
 </div>
+<div id="plugbox" role="dialog" aria-modal="true" aria-labelledby="plugtitle">
+  <div class="plugcard">
+    <button type="button" id="plugclose" aria-label="Đóng">×</button>
+    <h3 id="plugtitle">Plugin đồng bộ XML</h3>
+    <span class="opt">Tùy chọn – không bắt buộc</span>
+    <p class="plead">Lưu file XML hóa đơn lên máy chủ và tải ngược về máy khi bạn cần.</p>
+
+    <h4>Plugin giúp bạn điều gì?</h4>
+    <ul>
+      <li><b>Máy nhẹ hơn.</b> File XML được lưu trên máy chủ, không phải chất đầy ổ đĩa của bạn.</li>
+      <li><b>Lấy XML nhanh.</b> Hệ thống đã tự động tải XML mỗi ngày, nên khi cần bạn chỉ việc tải về máy.</li>
+    </ul>
+
+    <h4>Trước khi dùng, bạn cần có</h4>
+    <ul class="need">
+      <li>Peqqa bản desktop đã cài trên máy.</li>
+      <li>Đã đăng nhập tài khoản và mật khẩu HDDT (hóa đơn điện tử) trong Peqqa.</li>
+    </ul>
+
+    <p class="pnote">Plugin này không bắt buộc. Bạn không cài thì vẫn dùng Peqqa bình thường.</p>
+
+    <div class="pact">
+      <a class="btn btn-primary" id="plug-dl" href="https://github.com/ducminhng12-blip/ccmscnnk/releases/download/Plugin/PeqqaXmlSync.exe" rel="noopener" download>⬇ Tải xuống</a>
+    </div>
+    <p class="psmall">Nếu Windows báo cảnh báo, xem mục <a href="#hoi-dap" id="plug-faq">Câu hỏi thường gặp</a>.</p>
+  </div>
+</div>
 <div id="lightbox" role="dialog" aria-label="Xem ảnh lớn"><img alt=""></div>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
@@ -433,6 +483,18 @@ qb.addEventListener('click',e=>{if(e.target===qb)qb.classList.remove('on');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')qb.classList.remove('on');});
 </script>
 
+<script>
+(function(){
+  var box=document.getElementById('plugbox'),closeBtn=document.getElementById('plugclose'),last=null;
+  function open(e){last=e.currentTarget;box.classList.add('on');closeBtn.focus();}
+  function close(){box.classList.remove('on');if(last)last.focus();}
+  document.querySelectorAll('.plugin-open').forEach(function(b){b.addEventListener('click',open);});
+  closeBtn.addEventListener('click',close);
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close();});
+  document.getElementById('plug-faq').addEventListener('click',function(){box.classList.remove('on');});
+})();
+</script>
 <script src="cong-cu/danh-sach.js"></script>
 <script>
 (function(){
