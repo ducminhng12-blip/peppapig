@@ -3,496 +3,768 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peqqa – Phần mềm hóa đơn điện tử & thuế cho kế toán dịch vụ</title>
-<meta name="description" content="Peqqa giúp kế toán dịch vụ tải hóa đơn XML/PDF hàng loạt, tra cứu MST hàng loạt, tải tờ khai và giấy nộp tiền. Không giới hạn MST, trả phí một lần cho mọi chức năng.">
-<meta property="og:title" content="Peqqa – Tôi tài giỏi, bạn cũng tạm">
-<meta property="og:description" content="Tải hóa đơn, tra cứu MST, tờ khai và giấy nộp tiền hàng loạt. Không giới hạn MST.">
-<meta property="og:image" content="assets/tai-hoa-don.png">
+<title>Peqqa – Tải hóa đơn hàng loạt, sao kê, tờ khai thuế cho kế toán</title>
+<meta name="description" content="Peqqa tải hóa đơn hàng loạt, soát MST rủi ro, đọc sao kê, lên tờ khai 01/GTGT. Không giới hạn mã số thuế. Dùng đủ tính năng 30 ngày, gói năm 120.000đ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peqqasoft.com/">
+<meta property="og:title" content="Peqqa – Để Peqqa cày hóa đơn, bạn về nhà đúng giờ">
+<meta property="og:description" content="Không giới hạn mã số thuế. Gói năm 120.000đ cho 1 máy. Đăng ký mới được dùng đủ tính năng 30 ngày.">
+<meta property="og:image" content="https://peqqasoft.com/assets/og-peqqa.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{
-  --pink:#e8739f; --pink-soft:#fdeef4; --pink-deep:#c94f80;
-  --blue:#2f5bea; --blue-deep:#2447c4;
-  --ink:#1f2433; --muted:#5d6577; --line:#e7e9f0; --bg:#ffffff; --bg-alt:#f7f8fc; --ok:#1f9d63;
-  --radius:16px; --shadow:0 8px 30px rgba(31,36,51,.08);
+  --plum:#2a0b30; --hot:#d62a6d; --pig:#ffc4dc; --pig-soft:#ffe8f1; --blue:#2451e0; --blue-deep:#1a3db4; --sun:#ffc83d; --ok:#0e7a4b; --bad:#c02a2a;
+  --bg:#fff; --bg-alt:#fff3f8; --card:#fff; --ink:#2a0b30; --muted:#6b5570; --line:#efd9e4; --hero:var(--pig); --hero-ink:var(--plum);
+  --display:"Be Vietnam Pro",system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --ink:#eef0f6; --muted:#a6adbf; --line:#2b3145; --bg:#12141c; --bg-alt:#181b26; --pink-soft:#2a1d25; --shadow:0 8px 30px rgba(0,0,0,.4); }
+@media (prefers-color-scheme:dark){
+  :root{--bg:#160a1a;--bg-alt:#1f0f25;--card:#27132e;--ink:#fbeef4;--muted:#c3a9c6;--line:#43264c;--pig-soft:#391b35;--hero:#3d1041;--hero-ink:#fff0f6;--ok:#4cc98d;--bad:#ff7a7a}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
 img{max-width:100%;display:block}
 a{color:var(--blue)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-section.alt{background:var(--bg-alt)}
-h1,h2,h3{line-height:1.25;margin:0 0 .5em}
-h2{font-size:clamp(1.6rem,3.2vw,2.2rem);text-align:center}
-.sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 40px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:1rem;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:var(--blue-deep)}
-.btn-ghost{border-color:var(--pink);color:var(--pink-deep);background:transparent}
+@media (prefers-color-scheme:dark){a{color:#9db4ff}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+section{padding:88px 0;scroll-margin-top:64px}
+.alt{background:var(--bg-alt)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.022em;line-height:1.22;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 42px;font-size:1.06rem}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:12px;font:700 1rem/1.3 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blue-deep)}
+.btn-primary:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--blue-deep)}
+.btn-primary:active{transform:translateY(5px);box-shadow:0 0 0 var(--blue-deep)}
+.btn-ghost{border-color:currentColor;color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .btn-zalo{background:#0068ff;color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none}
-.brand img{width:38px;height:38px;border-radius:10px}
-.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-.nav ul a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
-.nav ul a:hover{color:var(--pink-deep)}
-@media(max-width:820px){.nav ul{display:none}}
+header{position:sticky;top:0;z-index:30;background:var(--hero);color:var(--hero-ink);border-bottom:2px solid rgba(42,11,48,.14)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.45rem var(--display);color:inherit;text-decoration:none;margin-right:auto}
+.brand img{width:40px;height:40px}
+#menu{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+#menu a{color:inherit;text-decoration:none;font-weight:600;font-size:.95rem}
+#menu a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.nav .btn{padding:8px 18px;font-size:.93rem}
+#burger{display:none;background:none;border:2px solid currentColor;border-radius:10px;color:inherit;font:700 .9rem "Be Vietnam Pro",sans-serif;padding:7px 12px;cursor:pointer}
+@media(max-width:1000px){
+  #burger{display:block}
+  #menu{display:none;position:absolute;left:0;right:0;top:64px;background:var(--hero);flex-direction:column;gap:0;padding:8px 22px 18px;border-bottom:2px solid rgba(42,11,48,.14)}
+  #menu.on{display:flex}
+  #menu a{display:block;padding:10px 0;font-size:1.05rem}
+}
+@media(max-width:520px){.nav .btn{display:none}}
 
 /* hero */
-.hero{padding:70px 0 60px;background:linear-gradient(180deg,var(--pink-soft),var(--bg))}
-.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.tag{display:inline-block;background:var(--pink-soft);color:var(--pink-deep);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.85rem;border:1px solid color-mix(in srgb,var(--pink) 40%,transparent)}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:16px 0 12px}
-.hero h1 span{color:var(--pink-deep)}
-.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:540px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
-.note{font-size:.88rem;color:var(--muted)}
-.hero-shot img{aspect-ratio:16/11;object-fit:cover;object-position:top left;width:100%;height:auto}
-.hero-video{aspect-ratio:9/16;width:100%;max-width:340px;margin:0 auto}
-.hero-video iframe{width:100%;height:100%;border:0;display:block}
-.hero-shot{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;background:#fff}
-@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:40px}}
+.hero{background:var(--hero);color:var(--hero-ink);padding:54px 0 90px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,4.9vw,3.9rem);font-weight:800;line-height:1.16;margin-bottom:22px}
+.hero .lead{font-size:1.15rem;max-width:54ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.facts{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:600;font-size:.95rem}
+.facts li{display:flex;gap:8px;align-items:center}
+.facts li::before{content:"";width:13px;height:7px;border-left:3px solid var(--hot);border-bottom:3px solid var(--hot);transform:translateY(-2px) rotate(-45deg)}
+@media(max-width:940px){.hero .grid{grid-template-columns:minmax(0,1fr)}.hero{padding:36px 0 64px}}
 
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.card .ic{font-size:1.8rem;margin-bottom:8px}
-.card h3{font-size:1.1rem}
-.card p{margin:0;color:var(--muted);font-size:.97rem}
-.cards.c3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:900px){.cards.c3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.cards.c3{grid-template-columns:1fr}}
-.pain .card{border-left:4px solid var(--pink)}
+/* mô phỏng chạy lô */
+.stage{position:relative;padding-top:92px}
+.pig{position:absolute;right:18px;top:0;width:118px;z-index:1;transform:rotate(5deg);filter:saturate(1.6) contrast(1.15) drop-shadow(0 5px 8px rgba(42,11,48,.35))}
+.bubble{position:absolute;right:150px;top:14px;background:#fff;color:#2a0b30;border-radius:18px 18px 4px 18px;padding:10px 16px;font:700 .98rem/1.35 var(--display);box-shadow:0 6px 18px rgba(42,11,48,.16);max-width:210px}
+.win{position:relative;z-index:2;background:#fff;color:#2a0b30;border-radius:18px;box-shadow:0 30px 60px -20px rgba(42,11,48,.45),0 0 0 2px rgba(42,11,48,.9);overflow:hidden;font-size:.86rem}
+.win-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;background:#2a0b30;color:#fff;font-weight:700}
+.win-h button{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;font:600 .78rem "Be Vietnam Pro",sans-serif;padding:4px 10px;cursor:pointer}
+.prog{padding:14px 16px 8px}
+.prog-t{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#f2e4ec;border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hot);border-radius:9px;transition:width .4s}
+#rows{list-style:none;margin:0;padding:0 8px;height:264px;overflow:hidden}
+#rows li{display:grid;grid-template-columns:62px 1fr auto auto;gap:10px;align-items:center;padding:0 8px;height:44px;border-bottom:1px solid #f4e6ee;font-variant-numeric:tabular-nums;animation:in .25s ease-out}
+#rows b{font-weight:700;color:#2451e0}
+#rows span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tagk{font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:99px;background:#def5e9;color:#0b6a41;white-space:nowrap}
+.tagk.warn{background:#ffe2e2;color:#a81f1f}
+#rows li.risk{background:#fff0f0}
+.win-f{padding:10px 16px 14px;color:#6b5570;font-size:.8rem}
+.stamp{position:absolute;right:14px;bottom:6px;z-index:3;border:4px double var(--hot);color:var(--hot);background:rgba(255,255,255,.93);border-radius:10px;padding:8px 16px;font:800 1.2rem var(--display);transform:rotate(-9deg);opacity:0;pointer-events:none}
+.stamp.on{animation:slam .42s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes slam{from{opacity:0;transform:rotate(-9deg) scale(2.6)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.bubble{right:128px;max-width:170px;font-size:.86rem}.pig{width:104px;right:8px}#rows li{grid-template-columns:52px 1fr auto}#rows li .amt{display:none}}
 
-/* shots */
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:760px){.shots{grid-template-columns:1fr}}
-.shot{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in}
-.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left}
-.shot figcaption{padding:12px 16px;font-weight:600;font-size:.95rem}
-.privacy-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:18px}
-#lightbox{position:fixed;inset:0;background:rgba(10,12,20,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
-#lightbox.on{display:flex}
-#lightbox img{max-height:92vh;border-radius:10px;background:#fff}
+/* nỗi đau */
+.quiz{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:34px;align-items:start}
+.pains{display:grid;gap:12px}
+.pain{display:grid;grid-template-columns:30px 1fr;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px 20px;cursor:pointer}
+.pain input{width:24px;height:24px;margin:2px 0 0;accent-color:#d62a6d;cursor:pointer}
+.pain strong{display:block;font-size:1.04rem}
+.pain .fix{display:none;margin-top:8px;color:var(--ok);font-weight:600;font-size:.96rem}
+.pain:has(input:checked){border-color:var(--hot);background:var(--pig-soft)}
+.pain:has(input:checked) .fix,.pain input:checked~span .fix{display:block}
+.meter{position:sticky;top:96px;background:#2a0b30;color:#fff;border-radius:18px;padding:28px 24px;text-align:center}
+.meter .n{font:800 4.6rem/1 var(--display);color:var(--pig);font-variant-numeric:tabular-nums}
+.meter p{margin:12px 0 20px;min-height:5em}
+@media(max-width:860px){.quiz{grid-template-columns:1fr}.meter{position:static}}
 
-/* why */
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:center}
-.why .card{padding:30px 22px}
-.big{font-size:2.2rem;font-weight:800;color:var(--pink-deep);line-height:1.1;margin-bottom:6px}
+/* tính năng: tab */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px;margin-bottom:14px;scrollbar-width:thin}
+.tabs button{flex:none;font:700 .95rem "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+@media (prefers-color-scheme:dark){.tabs button[aria-selected=true]{background:var(--pig);border-color:var(--pig);color:#2a0b30}}
+.panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:34px}
+.panel[hidden]{display:none}
+.panel ul{margin:0 0 4px;padding-left:20px}
+.panel li{margin-bottom:9px}
+.lv{display:inline-block;font-size:.82rem;font-weight:700;border-radius:8px;padding:3px 11px;margin-bottom:14px;background:var(--sun);color:#2a0b30}
+.lv.free{background:#c9f0dc;color:#06432a}
+.shot{margin:0}
+.shot button{display:block;width:100%;padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.shot figcaption,.demo-cap{font-size:.83rem;color:var(--muted);margin-top:9px}
+.demo{border:2px solid var(--line);border-radius:14px;overflow:auto;background:#fff;color:#2a0b30;font-size:.86rem;font-variant-numeric:tabular-nums}
+.demo table{width:100%;border-collapse:collapse;min-width:420px}
+.demo th{background:#f9eef4;text-align:left;padding:11px 14px;font-weight:700}
+.demo td{padding:11px 14px;border-top:1px solid #f1e0e9}
+.demo .num{text-align:right;white-space:nowrap}
+.demo s{color:#8a7590}
+@media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr);padding:22px}}
 
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;align-items:stretch}
-.plan{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:var(--radius);padding:28px 22px;text-align:center;display:flex;flex-direction:column}
-.plan.best{border-color:var(--pink);box-shadow:var(--shadow)}
-.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;font-size:.78rem;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap}
-.plan h3{font-size:1.1rem;color:var(--muted)}
-.price{font-size:2.3rem;font-weight:800;margin:6px 0}
-.price small{font-size:1rem;font-weight:600;color:var(--muted)}
-.dur{font-weight:700}
-.bonus{color:var(--ok);font-weight:700;min-height:1.6em}
-.per{color:var(--muted);font-size:.9rem;margin:6px 0 18px;flex:1}
-.addon{max-width:640px;margin:26px auto 0;text-align:center;background:var(--pink-soft);border-radius:var(--radius);padding:16px 20px}
-.included{max-width:760px;margin:30px auto 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 20px}
-.included li::before{content:"✔ ";color:var(--ok);font-weight:800}
+@media(max-width:520px){.demo{font-size:.78rem}.demo table{min-width:0}.demo th,.demo td{padding:9px 7px}.demo td{overflow-wrap:anywhere}.panel{padding:18px 14px}}
 
-/* steps */
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:0;list-style:none}
-.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px 22px;position:relative}
-.steps li::before{content:counter(s);position:absolute;top:-16px;left:20px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
-.steps h3{font-size:1.05rem;margin-top:6px}
-.steps p{margin:0;color:var(--muted);font-size:.96rem}
-.dl-box{text-align:center;margin-top:40px}
-.req{color:var(--muted);font-size:.92rem;margin-top:10px}
+/* plugin + tương thích */
+.cloud{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between;margin-top:22px;border:2px dashed var(--hot);border-radius:18px;padding:24px 28px}
+.cloud p{margin:0;max-width:66ch;color:var(--muted)}
+.cloud h3{margin-bottom:4px}
+.eco{background:#2a0b30;color:#fff}
+.eco .sub{color:#d9c1dc}
+.eco h3{font-size:1.05rem;color:var(--pig);margin:30px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid rgba(255,196,220,.35);border-radius:10px;padding:7px 14px;font-weight:600;font-size:.93rem}
 
-/* faq */
-.faq{max-width:820px;margin:0 auto}
-details{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:0 20px}
-summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;color:var(--pink-deep);line-height:1}
-details[open] summary::after{content:"–"}
-details p,details ul{margin:0 0 16px;color:var(--muted)}
-details ul{padding-left:20px}
+/* giá */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;border:2px solid var(--plum);margin-bottom:54px;background:var(--card)}
+.calc-in{padding:32px}
+.calc-out{padding:32px;background:var(--sun);color:#2a0b30}
+.calc label{font-weight:700;display:block}
+.calc input[type=range]{width:100%;accent-color:#d62a6d;margin:14px 0 4px;height:28px}
+.calc input[type=number]{width:100%;font:600 1rem "Be Vietnam Pro",sans-serif;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.calc .val{font:800 2rem var(--display);color:var(--hot);font-variant-numeric:tabular-nums}
+.calc .hint{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.calc-out .big{font:800 clamp(2.6rem,6vw,4.2rem)/1.05 var(--display);font-variant-numeric:tabular-nums;margin:6px 0}
+.calc-out p{margin:0 0 8px}
+#c-save{font-weight:700;margin-top:14px;border-top:2px dashed rgba(42,11,48,.4);padding-top:14px}
+#c-save:empty{display:none}
+@media(max-width:780px){.calc{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+@media(max-width:980px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:30px 22px 22px;text-align:center}
+.plan.best{border:3px solid var(--hot);box-shadow:0 18px 40px -18px rgba(214,42,109,.55)}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--hot);color:#fff;font-size:.8rem;font-weight:700;padding:4px 14px;border-radius:8px;white-space:nowrap}
+.plan h3{margin:0;font-size:1.15rem}
+.dur{color:var(--muted);font-weight:600}
+.price{font:800 2.5rem/1.15 var(--display);margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.price small{font-size:1.1rem}
+.per{color:var(--muted);font-size:.93rem;margin:0 0 18px;flex:1}
+.per b{display:block;color:var(--ok);min-height:1.65em}
+.freebar{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;margin-top:22px;border-radius:18px;background:var(--pig-soft);padding:22px 28px}
+.freebar p{margin:0;max-width:68ch}
+.addon{text-align:center;margin:22px 0 0;color:var(--muted)}
+.addon button{background:none;border:0;color:var(--blue);font:700 1rem "Be Vietnam Pro",sans-serif;text-decoration:underline;cursor:pointer}
+.compare{margin-top:48px;overflow-x:auto;border:2px solid var(--line);border-radius:18px;background:var(--card)}
+.compare table{width:100%;border-collapse:collapse;min-width:520px;font-size:.95rem}
+.compare th,.compare td{padding:12px 18px;border-top:1px solid var(--line);text-align:center}
+.compare thead th{border-top:0;background:var(--plum);color:#fff;font-family:var(--display);font-size:1.05rem}
+.compare th:first-child,.compare td:first-child{text-align:left}
+.compare .y{color:var(--ok);font-weight:700}
+.compare .n{color:var(--muted)}
 
-/* contact */
-.contact{text-align:center}
-.contact .cta{justify-content:center}
-.pay{display:grid;grid-template-columns:1fr;gap:14px;max-width:640px;margin:0 auto 36px;text-align:left}
-.pay ol{margin:0;padding-left:22px;color:var(--muted)}
-.qr{display:none;margin:18px auto 0;max-width:240px;border-radius:12px;border:1px solid var(--line)}
+/* an toàn */
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.trust div{border-top:3px solid var(--plum);padding:20px 0 34px}
+@media (prefers-color-scheme:dark){.trust div{border-color:var(--pig)}}
+.trust p{margin:0;color:var(--muted);max-width:56ch}
+@media(max-width:720px){.trust{grid-template-columns:1fr}}
 
-footer{background:#161927;color:#b9bfd1;padding:36px 0;font-size:.9rem}
-footer a{color:#e8a5c0}
-footer .disc{max-width:820px;margin:0 auto 16px;text-align:center}
-footer .copy{text-align:center;opacity:.8}
-#qrbox{position:fixed;inset:0;background:rgba(10,12,20,.75);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
-#qrbox.on{display:flex}
-.qrcard{background:var(--bg);color:var(--ink);border-radius:var(--radius);padding:26px 22px;max-width:360px;width:100%;text-align:center;position:relative;max-height:94vh;overflow:auto}
-.qrcard h3{margin:0 0 4px}
-.qrprice{font-size:1.6rem;font-weight:800;color:var(--pink-deep);margin-bottom:10px}
-.qrcard img{width:100%;max-width:280px;margin:0 auto 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
-#qrclose{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.8rem;color:var(--muted);cursor:pointer;line-height:1}
+/* video + tải về */
+.getgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:54px;align-items:start}
+.steps{list-style:none;padding:0;margin:0 0 30px;counter-reset:s;display:grid;gap:20px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:16px}
+.steps li::before{content:counter(s);width:46px;height:46px;border-radius:14px;background:var(--hot);color:#fff;font:800 1.3rem var(--display);display:grid;place-items:center}
+.steps h3{margin:0;font-size:1.12rem}
+.steps p{margin:0;color:var(--muted)}
+.req{color:var(--muted);font-size:.92rem}
+.video{margin:0 auto;width:100%;max-width:300px}
+.video iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:18px;display:block;background:#000}
+.video figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:10px}
+@media(max-width:860px){.getgrid{grid-template-columns:1fr}}
 
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
-.tcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.tcard img{width:100%;aspect-ratio:768/403;object-fit:cover;display:block;background:#0b1220}
+/* công cụ miễn phí */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.tcard{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tcard img{width:100%;aspect-ratio:768/403;object-fit:cover;background:#0b1220}
 .tbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.tcat{font-size:.74rem;font-weight:800;letter-spacing:.03em;color:var(--pink-deep);text-transform:uppercase}
-.tcard h3{font-size:1.02rem;margin:0}
+.tcat{font-size:.8rem;font-weight:700;color:var(--hot)}
+.tcard h3{font-size:1.05rem;margin:0}
 .tcard p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
 .tbtns{display:flex;gap:8px;margin-top:6px}
-.tbtns a{flex:1;text-align:center;padding:9px 10px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;border:2px solid var(--blue)}
+.tbtns a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 10px;border-radius:10px;font-weight:700;font-size:.88rem;text-decoration:none;border:2px solid var(--blue)}
 .tbtns a.go{background:var(--blue);color:#fff}
-.tbtns a.dl{color:var(--blue);background:transparent}
-.tbtns a{display:flex;align-items:center;justify-content:center}
+.tbtns a.dl{color:var(--ink);border-color:var(--line)}
 .tbtns a.guide{flex:1.7}
-.tbtns a:hover{opacity:.9}
 
-/* plugin đồng bộ XML */
-.btn-plugin{background:var(--bg);color:var(--ink);border-color:var(--line)}
-.btn-plugin:hover{border-color:var(--blue);color:var(--blue)}
-#plugbox{position:fixed;inset:0;background:rgba(10,12,20,.75);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
-#plugbox.on{display:flex}
-.plugcard{background:var(--bg);color:var(--ink);border-radius:var(--radius);padding:28px 26px 24px;max-width:520px;width:100%;position:relative;max-height:94vh;overflow:auto;text-align:left}
-#plugclose{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.8rem;color:var(--muted);cursor:pointer;line-height:1}
-.plugcard h3{font-size:1.35rem;margin:0 0 4px;padding-right:24px}
-.plugcard .opt{display:inline-block;background:var(--pink-soft);color:var(--pink-deep);font-weight:700;font-size:.82rem;padding:3px 12px;border-radius:999px;margin-bottom:12px}
-.plugcard .plead{margin:0 0 16px;color:var(--muted)}
-.plugcard h4{font-size:1rem;margin:18px 0 8px}
-.plugcard ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.plugcard li{position:relative;padding-left:28px;color:var(--muted);font-size:.97rem}
-.plugcard li b{color:var(--ink)}
-.plugcard li::before{content:"✔";position:absolute;left:0;top:0;color:var(--ok);font-weight:800}
-.plugcard ul.need li::before{content:"●";color:var(--blue);font-size:.8rem;top:.2em}
-.plugcard .pnote{margin:18px 0 0;padding:12px 14px;background:var(--bg-alt);border-radius:12px;font-size:.92rem;color:var(--muted)}
-.plugcard .pact{margin-top:20px;text-align:center}
-.plugcard .pact .btn{width:100%;justify-content:center}
-.plugcard .psmall{margin:10px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
+/* hỏi đáp */
+.faq{max-width:840px;margin:0 auto}
+details{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;font-size:1.05rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 1.6rem/1 var(--display);color:var(--hot)}
+details[open] summary::after{content:"–"}
+details p,details ul{margin:0 0 18px;color:var(--muted)}
+
+/* kết */
+.final{background:var(--hero);color:var(--hero-ink);text-align:center}
+.final .cta{justify-content:center}
+.final p{max-width:56ch;margin:0 auto 30px;font-size:1.1rem}
+.final .small{font-size:.95rem;margin:26px auto 0}
+.final .small a{color:inherit;font-weight:700}
+footer{background:#2a0b30;color:#d9c1dc;padding:40px 0 48px;font-size:.9rem;text-align:center}
+footer a{color:var(--pig)}
+footer p{max-width:820px;margin:0 auto 12px}
+footer .slogan{font:800 1.5rem var(--display);color:#fff}
+
+/* thanh dưới trên điện thoại */
+.dock{display:none}
+@media(max-width:700px){
+  .dock{display:grid;grid-template-columns:1fr auto;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line)}
+  .dock .btn{padding:11px 16px}
+  footer{padding-bottom:110px}
+  section{padding:60px 0}
+}
+
+/* hộp thoại */
+.modal{position:fixed;inset:0;background:rgba(30,8,36,.8);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal.on{display:flex}
+.box{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:30px 26px 24px;width:100%;max-width:520px;max-height:94vh;overflow:auto}
+.box h3{padding-right:28px}
+.x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.9rem;line-height:1;color:var(--muted);cursor:pointer}
+#qrbox .box{max-width:370px;text-align:center}
+#qrbox h3{padding:0 20px;margin:0;font-size:1.1rem}
+.qrprice{font:800 1.9rem var(--display);color:var(--hot);margin-bottom:8px}
+#qrimg{width:100%;max-width:260px;margin:0 auto 12px;background:#fff;border-radius:10px}
+.note{font-size:.9rem;color:var(--muted)}
+.box .btn{width:100%}
+#lightbox img{max-height:92vh;border-radius:10px;background:#fff}
+#lightbox{cursor:zoom-out}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.stamp.on{opacity:1}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="assets/logo.png" alt="Logo Peqqa"> Peqqa</a>
-    <ul>
+    <a class="brand" href="#top"><img src="assets/logo.png" alt=""> Peqqa</a>
+    <ul id="menu">
       <li><a href="#tinh-nang">Tính năng</a></li>
-      <li><a href="#hinh-anh">Hình ảnh</a></li>
-      <li><a href="#cong-cu">Công cụ miễn phí</a></li>
       <li><a href="#bang-gia">Bảng giá</a></li>
-      <li><a href="#tai-ve">Tải về</a></li>
+      <li><a href="#cong-cu">Công cụ miễn phí</a></li>
+      <li><a href="#tai-ve">Cài đặt</a></li>
       <li><a href="#hoi-dap">Hỏi đáp</a></li>
       <li><a href="#lien-he">Liên hệ</a></li>
     </ul>
-    <a class="btn btn-primary" style="padding:9px 18px" href="#tai-ve">Tải về</a>
+    <a class="btn btn-primary" href="#tai-ve">Tải miễn phí</a>
+    <button type="button" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
 <main id="top">
-<!-- HERO -->
 <section class="hero">
   <div class="wrap grid">
     <div>
-      <span class="tag">Dành cho kế toán dịch vụ</span>
-      <h1>Tôi tài giỏi, <span>bạn cũng tạm</span></h1>
-      <p class="lead"><strong>Peqqa</strong> giúp bạn tải hóa đơn XML/PDF, tra cứu mã số thuế, tờ khai và giấy nộp tiền <strong>hàng loạt</strong> thay vì làm từng cái một. Không giới hạn số MST, trả phí một lần cho mọi chức năng.</p>
+      <h1>Để Peqqa cày hóa đơn. Bạn về nhà đúng giờ.</h1>
+      <p class="lead">Tải hóa đơn từ cổng Thuế, lấy PDF gốc, soát MST rủi ro, đọc sao kê và lên tờ khai 01/GTGT. Một phần mềm trên máy bạn, <b>không giới hạn mã số thuế</b>, gói năm chỉ <b>120.000đ</b>.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#tai-ve">⬇ Tải về dùng thử</a>
+        <a class="btn btn-primary" href="#tai-ve">Tải miễn phí, tặng 30 ngày PRO</a>
         <a class="btn btn-ghost" href="#bang-gia">Xem bảng giá</a>
-        <button type="button" class="btn btn-plugin plugin-open">⬇ Plugin đồng bộ XML</button>
       </div>
-      <p class="note">Chạy trên Windows 7 trở lên · Mật khẩu của bạn chỉ nằm trên máy của bạn</p>
+      <ul class="facts">
+        <li>Hết 30 ngày vẫn còn gói Free</li>
+        <li>Không tính phí theo số hóa đơn</li>
+        <li>Chạy trên Windows</li>
+      </ul>
     </div>
-    <div class="hero-shot hero-video">
-      <iframe src="https://www.youtube.com/embed/8UslmsWnrj0?rel=0&playsinline=1" title="Video giới thiệu Peqqa"
-        allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+    <div class="stage">
+      <div class="bubble">Tôi tài giỏi,<br>bạn cũng tạm.</div>
+      <img class="pig" src="assets/logo.png" alt="Heo Peqqa">
+      <div class="win" role="img" aria-label="Minh họa Peqqa tải 86 hóa đơn và cảnh báo người bán ngừng hoạt động">
+        <div class="win-h"><span>Tải hóa đơn mua vào, Quý 3</span><button type="button" id="replay">Chạy lại</button></div>
+        <div class="prog">
+          <div class="prog-t"><span id="p-label">Đang tải</span><span id="p-num">0/86</span></div>
+          <div class="bar"><i id="p-bar"></i></div>
+        </div>
+        <ul id="rows"></ul>
+        <div class="win-f">Hình mô phỏng, dữ liệu giả.</div>
+        <div class="stamp" id="stamp">Đủ 86 tờ</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- PAIN -->
-<section class="pain">
+<section id="noi-dau">
   <div class="wrap">
-    <h2>Làm tay từng cái – tốn thời gian của bạn</h2>
-    <p class="sub">Cuối kỳ khai thuế, việc lặp đi lặp lại nuốt hết thời gian đáng lẽ dành cho khách hàng.</p>
-    <div class="cards">
-      <div class="card"><div class="ic">🧾</div><h3>Tải từng hóa đơn</h3><p>Mỗi hóa đơn một lần bấm, nhân với hàng trăm hóa đơn và hàng chục công ty.</p></div>
-      <div class="card"><div class="ic">🔎</div><h3>Tra cứu từng MST</h3><p>Kiểm tra từng đối tác một, nhập tay, chép tay, dễ nhầm.</p></div>
-      <div class="card"><div class="ic">📄</div><h3>Tìm hóa đơn gốc PDF</h3><p>Mỗi nhà cung cấp một trang tra cứu khác nhau, mất công tìm và tải.</p></div>
-      <div class="card"><div class="ic">🏛️</div><h3>Tờ khai, giấy nộp tiền</h3><p>Vào dịch vụ công tra cứu từng tờ khai, từng giấy nộp tiền cho từng công ty.</p></div>
+    <h2>Cuối kỳ, bạn đang dính mấy câu?</h2>
+    <p class="sub">Đánh dấu những việc quen thuộc để xem Peqqa gỡ từng việc ra sao.</p>
+    <div class="quiz">
+      <div class="pains">
+        <label class="pain"><input type="checkbox"><span><strong>Cổng Thuế chỉ cho tra 30 ngày một lần, tải xong tháng này lại gõ captcha cho tháng khác.</strong><span class="fix">Chọn cả quý hoặc cả năm. Peqqa tự chia kỳ, tự giải captcha đăng nhập và tải nhiều MST cùng lúc.</span></span></label>
+        <label class="pain"><input type="checkbox"><span><strong>Chạy vòng quanh từng trang nhà cung cấp để tải PDF gốc, rồi ngồi đổi tên từng file.</strong><span class="fix">Peqqa đọc mã tra cứu trong XML, tải PDF gốc hàng loạt và đổi tên bằng OCR.</span></span></label>
+        <label class="pain"><input type="checkbox"><span><strong>Nơm nớp sợ lọt hóa đơn của công ty đã bỏ địa chỉ, hoặc hóa đơn đã bị thay thế.</strong><span class="fix">Tra MST người bán hàng loạt, lọc riêng hóa đơn bị thay thế và điều chỉnh.</span></span></label>
+        <label class="pain"><input type="checkbox"><span><strong>Đêm muộn vẫn gõ từng dòng sao kê PDF để nhập vào phần mềm kế toán.</strong><span class="fix">Kéo thả sao kê của 7 ngân hàng, đối chiếu với hóa đơn rồi xuất Excel theo mẫu MISA hoặc NIBOT.</span></span></label>
+        <label class="pain"><input type="checkbox"><span><strong>Mất cả buổi lọc mặt hàng thuế suất 8% để làm phụ lục giảm thuế.</strong><span class="fix">Peqqa tổng hợp từ thư mục XML, lên tờ khai 01/GTGT kèm phụ lục giảm thuế để nhập vào HTKK.</span></span></label>
+      </div>
+      <div class="meter" aria-live="polite">
+        <div><span class="n" id="q-n">0</span>/5</div>
+        <p id="q-msg">Đánh dấu thử đi. Con heo đang chờ.</p>
+        <a class="btn btn-primary" href="#tai-ve">Giao việc cho Peqqa</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
 <section class="alt" id="tinh-nang">
+  <span id="hinh-anh"></span>
   <div class="wrap">
-    <h2>Peqqa làm thay bạn</h2>
-    <p class="sub">Một phần mềm gọn, tập trung vào đúng những việc kế toán dịch vụ làm mỗi ngày.</p>
-    <div class="cards c3">
-      <div class="card"><div class="ic">⬇️</div><h3>Tải hóa đơn XML/PDF hàng loạt</h3><p>Chọn kỳ, chọn loại hóa đơn (mua vào, bán ra), bấm một lần để tải về. Có bảng đối chiếu trạng thái từng hóa đơn.</p></div>
-      <div class="card"><div class="ic">🔍</div><h3>Tra cứu MST hàng loạt</h3><p>Dán danh sách MST doanh nghiệp hoặc cá nhân, nhận lại tên, địa chỉ, cơ quan thuế, tình trạng hoạt động.</p></div>
-      <div class="card"><div class="ic">📑</div><h3>Tờ khai &amp; giấy nộp tiền</h3><p>Tra cứu và tải tờ khai, giấy nộp tiền, thông báo của cơ quan thuế từ cổng dịch vụ công.</p></div>
-      <div class="card"><div class="ic">📊</div><h3>Xuất Excel</h3><p>Xuất bảng tổng hợp và chi tiết ra Excel để làm sổ sách và đối chiếu.</p></div>
-      <div class="card"><div class="ic">🗂️</div><h3>Quản lý nhiều MST</h3><p>Lưu nhiều tài khoản, theo dõi trạng thái đăng nhập từng MST, đăng nhập đồng loạt khi cần.</p></div>
-      <div class="card"><div class="ic">🧰</div><h3>Phân biệt DN và HKD</h3><p>Hỗ trợ cả doanh nghiệp và hộ kinh doanh, mỗi loại dùng đúng phiên đăng nhập của mình.</p></div>
+    <h2>Từ tờ hóa đơn đến tờ khai, trong một cửa sổ</h2>
+    <p class="sub">Bấm vào từng việc để xem. Nhãn trên mỗi mục cho biết việc đó có trong gói Free hay cần PRO.</p>
+    <div class="tabs" role="tablist" aria-label="Tính năng">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Tải hóa đơn</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">PDF gốc</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Soát MST rủi ro</button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Sao kê ngân hàng</button>
+      <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Lên tờ khai GTGT</button>
+      <button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Tờ khai và thông báo</button>
+      <button role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1">Nhiều công ty</button>
     </div>
-    <p class="privacy-note">Tải hóa đơn PDF gốc đang được mở rộng dần theo từng nhà cung cấp hóa đơn. Nếu nhà cung cấp của bạn chưa có, gửi link tra cứu và file XML mẫu qua Zalo để được bổ sung.</p>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div>
+        <span class="lv free">Có trong gói Free</span>
+        <h3>Cả năm hóa đơn, một lần bấm</h3>
+        <ul>
+          <li>Mua vào và bán ra: có mã, không mã, máy tính tiền.</li>
+          <li>XML tự xếp theo MST, năm, quý, tháng và bỏ qua file đã tải.</li>
+          <li>Xuất bảng kê Excel tổng hợp, in PDF mẫu trống đồng hàng loạt.</li>
+          <li>Gói PRO thêm bảng kê chi tiết từng mặt hàng và gộp bảng kê.</li>
+        </ul>
+      </div>
+      <figure class="shot"><button type="button" aria-label="Phóng to ảnh"><img src="assets/tai-hoa-don.png" alt="Màn hình tải và đối chiếu hóa đơn trong Peqqa"></button><figcaption>Ảnh chụp từ phần mềm, đã làm mờ thông tin.</figcaption></figure>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div>
+        <span class="lv">Gói PRO</span>
+        <h3>PDF gốc về máy, tên file ngay ngắn</h3>
+        <ul>
+          <li>Tự quét XML để lấy đường dẫn và mã tra cứu.</li>
+          <li>Hỗ trợ hơn 30 hệ thống hóa đơn điện tử, có báo cáo tờ nào tải được, tờ nào chưa.</li>
+          <li>Đổi tên hàng loạt theo ngày, số, ký hiệu, người bán; đọc được cả bản scan.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="demo"><table>
+          <thead><tr><th>Tên file cũ</th><th>Tên file mới</th></tr></thead>
+          <tbody>
+            <tr><td><s>invoice (12).pdf</s></td><td>20260713_C26TAA_1506_NCC-A.pdf</td></tr>
+            <tr><td><s>download_8834.pdf</s></td><td>20260713_C26TBB_1102_NCC-B.pdf</td></tr>
+            <tr><td><s>scan0007.pdf</s></td><td>20260710_C26TCC_162_NCC-C.pdf</td></tr>
+          </tbody>
+        </table></div>
+        <div class="demo-cap">Minh họa. Kiểu đặt tên thực tế theo phần mềm.</div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div>
+        <span class="lv">Gói PRO</span>
+        <h3>Biết người bán có vấn đề trước khi kê khai</h3>
+        <ul>
+          <li>Dán hàng trăm MST từ Excel, hoặc rút thẳng từ thư mục XML.</li>
+          <li>Thấy ngay tình trạng: đang hoạt động, ngừng, bỏ địa chỉ kinh doanh.</li>
+          <li>Trạng thái người bán hiện luôn trên bảng hóa đơn, xuất Excel để lưu hồ sơ.</li>
+        </ul>
+      </div>
+      <figure class="shot"><button type="button" aria-label="Phóng to ảnh"><img loading="lazy" src="assets/tra-cuu-mst.png" alt="Màn hình tra cứu mã số thuế hàng loạt"></button><figcaption>Ảnh chụp từ phần mềm, đã làm mờ thông tin.</figcaption></figure>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div>
+        <span class="lv">Gói PRO</span>
+        <h3>Sao kê vào, bút toán ra</h3>
+        <ul>
+          <li>VietinBank, ACB, Techcombank, Sacombank, MB, Vietcombank, VPBank.</li>
+          <li>Nhận file PDF, Excel, HTML-XLS, TXT và tự kiểm tra số dư đầu, cuối kỳ.</li>
+          <li>Gợi ý tài khoản và đối tượng từ kho hóa đơn đã tải. Bạn sửa một dòng, áp cho các dòng giống nó.</li>
+          <li>Xuất Excel theo mẫu MISA, NIBOT/KTSC.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="demo"><table>
+          <thead><tr><th>Diễn giải</th><th class="num">Số tiền</th><th>Nợ / Có</th></tr></thead>
+          <tbody>
+            <tr><td>Thu tiền hóa đơn 1506</td><td class="num">1.209.600</td><td>112 / 131</td></tr>
+            <tr><td>Trả tiền NCC A, HĐ 162</td><td class="num">1.269.600</td><td>331 / 112</td></tr>
+            <tr><td>Phí chuyển khoản</td><td class="num">11.000</td><td>6427 / 112</td></tr>
+            <tr><td>Lãi tiền gửi</td><td class="num">23.450</td><td>112 / 515</td></tr>
+          </tbody>
+        </table></div>
+        <div class="demo-cap">Minh họa bằng số liệu giả. Kế toán vẫn là người duyệt định khoản.</div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <div>
+        <span class="lv">Gói PRO</span>
+        <h3>Tờ khai 01/GTGT dựng sẵn từ XML</h3>
+        <ul>
+          <li>Theo mẫu Thông tư 89/2026/TT-BTC, kèm phụ lục giảm thuế GTGT.</li>
+          <li>Lấy chỉ tiêu [22] từ kỳ trước trong HTKK trên máy.</li>
+          <li>Cảnh báo hóa đơn điều chỉnh, ngoài kỳ; loại hóa đơn đã bị thay thế.</li>
+          <li>Xuất XML để nhập vào HTKK. Bạn kiểm tra lại rồi mới nộp.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="demo"><table>
+          <thead><tr><th>Chỉ tiêu</th><th>Nội dung</th><th class="num">Số tiền</th></tr></thead>
+          <tbody>
+            <tr><td>[22]</td><td>Còn được khấu trừ kỳ trước</td><td class="num">12.400.000</td></tr>
+            <tr><td>[25]</td><td>Thuế được khấu trừ kỳ này</td><td class="num">29.317.633</td></tr>
+            <tr><td>[35]</td><td>Thuế đầu ra</td><td class="num">51.806.200</td></tr>
+            <tr><td>[40]</td><td>Thuế còn phải nộp</td><td class="num">10.088.567</td></tr>
+          </tbody>
+        </table></div>
+        <div class="demo-cap">Minh họa bằng số liệu giả.</div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+      <div>
+        <span class="lv">Gói PRO</span>
+        <h3>Gom hồ sơ thuế nhiều năm về máy</h3>
+        <ul>
+          <li>Tờ khai, giấy nộp tiền, thông báo của cơ quan thuế từ Dịch vụ công và eTax.</li>
+          <li>Tải ZIP, XML hàng loạt và gộp thành PDF để in.</li>
+          <li>Đọc file XML tờ khai ngay trong Peqqa, không cần cài iTaxViewer hay Java.</li>
+          <li>Nhận bàn giao khách mới đỡ phải lục từng tờ.</li>
+        </ul>
+      </div>
+      <figure class="shot"><button type="button" aria-label="Phóng to ảnh"><img loading="lazy" src="assets/to-khai-gnt.png" alt="Màn hình tờ khai và giấy nộp tiền"></button><figcaption>Ảnh chụp từ phần mềm, đã làm mờ thông tin.</figcaption></figure>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden>
+      <div>
+        <span class="lv free">Có trong gói Free</span>
+        <h3>1 công ty hay 500 công ty, vẫn một danh sách</h3>
+        <ul>
+          <li>Lưu tài khoản doanh nghiệp, chi nhánh 13 số và hộ kinh doanh.</li>
+          <li>Đăng nhập đồng loạt, nhìn là biết MST nào còn phiên.</li>
+          <li>Mật khẩu được mã hóa trên máy bạn bằng cơ chế bảo vệ của Windows.</li>
+        </ul>
+      </div>
+      <figure class="shot"><button type="button" aria-label="Phóng to ảnh"><img loading="lazy" src="assets/dang-nhap-mst.png" alt="Màn hình quản lý nhiều mã số thuế"></button><figcaption>Ảnh chụp từ phần mềm, đã làm mờ thông tin.</figcaption></figure>
+    </div>
+
+    <div class="cloud">
+      <div>
+        <h3>Plugin đồng bộ XML: đổi máy không phải tải lại từ đầu</h3>
+        <p>Cài thêm nếu bạn cần. Plugin chạy nền và sao lưu XML lên đám mây; có chế độ tự tải hóa đơn hằng ngày, bật trong Cài đặt.</p>
+      </div>
+      <button type="button" class="btn btn-ghost plugin-open">Xem plugin</button>
+    </div>
   </div>
 </section>
 
-<!-- SCREENSHOTS -->
-<section id="hinh-anh">
+<section class="eco">
   <div class="wrap">
-    <h2>Giao diện thực tế</h2>
-    <p class="sub">Bấm vào ảnh để phóng to.</p>
-    <div class="shots">
-      <figure class="shot"><img loading="lazy" src="assets/tai-hoa-don.png" alt="Xử lý hóa đơn"><figcaption>Tải &amp; đối chiếu hóa đơn đầu vào/đầu ra</figcaption></figure>
-      <figure class="shot"><img loading="lazy" src="assets/dang-nhap-mst.png" alt="Quản lý tài khoản MST"><figcaption>Quản lý nhiều MST và trạng thái phiên</figcaption></figure>
-      <figure class="shot"><img loading="lazy" src="assets/to-khai-gnt.png" alt="Tờ khai và giấy nộp tiền"><figcaption>Tờ khai, giấy nộp tiền, thông báo cơ quan thuế</figcaption></figure>
-      <figure class="shot"><img loading="lazy" src="assets/tra-cuu-mst.png" alt="Tra cứu MST hàng loạt"><figcaption>Tra cứu MST hàng loạt</figcaption></figure>
-    </div>
-    <p class="privacy-note">Ảnh minh họa đã được làm mờ thông tin MST, tên công ty và mật khẩu.</p>
+    <h2>Làm việc được với những thứ bạn đang dùng</h2>
+    <p class="sub">Tên các hệ thống dưới đây thuộc về đơn vị sở hữu tương ứng, nêu ra để bạn biết Peqqa hỗ trợ đến đâu.</p>
+    <h3>Sao kê của 7 ngân hàng</h3>
+    <ul class="chips"><li>Vietcombank</li><li>VietinBank</li><li>Techcombank</li><li>MB Bank</li><li>ACB</li><li>VPBank</li><li>Sacombank</li></ul>
+    <h3>PDF gốc từ hơn 30 hệ thống hóa đơn, trong đó có</h3>
+    <ul class="chips"><li>MISA meInvoice</li><li>Viettel S-Invoice</li><li>VNPT Invoice</li><li>BKAV eHoadon</li><li>EasyInvoice</li><li>Thái Sơn</li><li>Mắt Bão</li><li>CyberBill</li><li>M-Invoice</li><li>Fast</li><li>Petrolimex</li><li>PVOIL</li><li>VETC</li><li>Bách Hóa Xanh</li><li>Thế Giới Di Động</li><li>Grab</li><li>Xanh SM</li><li>Honda Việt Nam</li></ul>
+    <h3>Xuất và nhập với</h3>
+    <ul class="chips"><li>hoadondientu.gdt.gov.vn</li><li>Dịch vụ công thuế</li><li>Thuế điện tử (eTax)</li><li>HTKK</li><li>MISA</li><li>NIBOT</li></ul>
   </div>
 </section>
 
-<!-- FREE TOOLS -->
-<section class="alt" id="cong-cu">
-  <div class="wrap">
-    <h2>Công cụ miễn phí</h2>
-    <p class="sub">Tặng bạn bộ công cụ cho kế toán, thuế, nhân sự và bán hàng. Dùng ngay trên trình duyệt hoặc tải về máy, không cần cài đặt.</p>
-    <div class="tgrid" id="free-tools"></div>
-    <div style="text-align:center;margin-top:30px">
-      <a class="btn btn-primary" href="cong-cu-mien-phi.html">Xem tất cả công cụ →</a>
-    </div>
-  </div>
-</section>
-
-<!-- WHY -->
-<section>
-  <div class="wrap">
-    <h2>Vì sao chọn Peqqa</h2>
-    <div style="height:28px"></div>
-    <div class="why">
-      <div class="card"><div class="big">∞</div><h3>Không giới hạn MST</h3><p>Quản lý bao nhiêu công ty cũng không phải trả thêm.</p></div>
-      <div class="card"><div class="big">1 lần</div><h3>Một mức phí cho mọi chức năng</h3><p>Không chia gói theo tính năng, không phải nâng cấp gói.</p></div>
-      <div class="card"><div class="big">Giá thấp nhất</div><h3>Chi phí dễ chịu</h3><p>Từ 20.000đ cho tháng đầu trải nghiệm.</p></div>
-      <div class="card"><div class="big">🔒</div><h3>Cam kết bảo mật</h3><p>Dữ liệu lưu trực tiếp trên máy bạn, không chạy về đâu.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
 <section id="bang-gia">
   <div class="wrap">
-    <h2>Bảng giá</h2>
-    <p class="sub">Tất cả gói đều dùng đầy đủ chức năng, không giới hạn MST. Gói càng dài càng tiết kiệm.</p>
+    <h2>120.000đ một năm. Thêm công ty, không thêm tiền.</h2>
+    <p class="sub">Tính ra chừng 329đ mỗi ngày cho một máy. Kéo thanh bên dưới xem chi phí chia theo số công ty bạn đang làm.</p>
+
+    <div class="calc">
+      <div class="calc-in">
+        <label for="c-mst">Số công ty bạn quản lý: <span class="val" id="c-n">30</span></label>
+        <input type="range" id="c-mst" min="1" max="500" value="30">
+        <label for="c-cur" style="margin-top:22px">Bạn đang trả bao nhiêu cho một công ty mỗi năm?</label>
+        <input type="number" id="c-cur" min="0" step="10000" inputmode="numeric" placeholder="Nhập số tiền (đồng), bỏ trống cũng được">
+        <p class="hint">Dùng con số của chính bạn để so. Lưu ý các phần mềm có thể khác nhau về tính năng.</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p>Peqqa PRO, cả năm, 1 máy</p>
+        <div class="big">120.000đ</div>
+        <p>Chia ra mỗi công ty khoảng <b id="c-each">4.000đ</b> một năm.</p>
+        <p id="c-save"></p>
+      </div>
+    </div>
+
     <div class="plans">
       <div class="plan">
-        <h3>Trải nghiệm</h3>
-        <div class="dur">1 tháng</div>
+        <h3>Trải nghiệm</h3><div class="dur">1 tháng</div>
         <div class="price">20.000<small>đ</small></div>
-        <div class="bonus">&nbsp;</div>
-        <div class="per">Đầy đủ chức năng</div>
-        <a class="btn btn-ghost" href="#lien-he" data-qr="assets/qr-1thang.png" data-name="Trải nghiệm – 1 tháng" data-price="20.000đ">Chọn gói</a>
-      </div>
-      <div class="plan">
-        <h3>Tiêu chuẩn</h3>
-        <div class="dur">12 tháng</div>
-        <div class="price">120.000<small>đ</small></div>
-        <div class="bonus">&nbsp;</div>
-        <div class="per">≈ 10.000đ/tháng</div>
-        <a class="btn btn-ghost" href="#lien-he" data-qr="assets/qr-12thang.png" data-name="Tiêu chuẩn – 12 tháng" data-price="120.000đ">Chọn gói</a>
+        <p class="per"><b></b>20.000đ/tháng</p>
+        <button type="button" class="btn btn-ghost buy" data-qr="assets/qr-1thang.png" data-name="Trải nghiệm, 1 tháng" data-price="20.000đ">Mua 1 tháng</button>
       </div>
       <div class="plan best">
-        <span class="badge">TIẾT KIỆM</span>
-        <h3>Tiết kiệm</h3>
-        <div class="dur">24 tháng</div>
-        <div class="price">240.000<small>đ</small></div>
-        <div class="bonus">Tặng thêm 3 tháng</div>
-        <div class="per">≈ 8.900đ/tháng</div>
-        <a class="btn btn-primary" href="#lien-he" data-qr="assets/qr-27thang.png" data-name="Tiết kiệm – 27 tháng (tặng 3 tháng)" data-price="240.000đ">Chọn gói</a>
+        <span class="badge">Gợi ý cho bạn</span>
+        <h3>Tiêu chuẩn</h3><div class="dur">12 tháng</div>
+        <div class="price">120.000<small>đ</small></div>
+        <p class="per"><b>Giảm một nửa so với mua lẻ tháng</b>10.000đ/tháng</p>
+        <button type="button" class="btn btn-primary buy" data-qr="assets/qr-12thang.png" data-name="Tiêu chuẩn, 12 tháng" data-price="120.000đ">Mua 1 năm</button>
       </div>
       <div class="plan">
-        <h3>Dài hạn</h3>
-        <div class="dur">36 tháng</div>
+        <h3>Tiết kiệm</h3><div class="dur">24 tháng</div>
+        <div class="price">240.000<small>đ</small></div>
+        <p class="per"><b>Tặng thêm 3 tháng</b>27 tháng, khoảng 8.900đ/tháng</p>
+        <button type="button" class="btn btn-ghost buy" data-qr="assets/qr-27thang.png" data-name="Tiết kiệm, 27 tháng" data-price="240.000đ">Mua 27 tháng</button>
+      </div>
+      <div class="plan">
+        <h3>Dài hạn</h3><div class="dur">36 tháng</div>
         <div class="price">360.000<small>đ</small></div>
-        <div class="bonus">Tặng thêm 6 tháng</div>
-        <div class="per">≈ 8.600đ/tháng</div>
-        <a class="btn btn-ghost" href="#lien-he" data-qr="assets/qr-42thang.png" data-name="Dài hạn – 42 tháng (tặng 6 tháng)" data-price="360.000đ">Chọn gói</a>
+        <p class="per"><b>Tặng thêm 6 tháng</b>42 tháng, khoảng 8.600đ/tháng</p>
+        <button type="button" class="btn btn-ghost buy" data-qr="assets/qr-42thang.png" data-name="Dài hạn, 42 tháng" data-price="360.000đ">Mua 42 tháng</button>
       </div>
     </div>
-    <div class="addon"><strong>Thêm 1 thiết bị: +30.000đ</strong> <a href="#lien-he" class="qr-open" data-qr="assets/qr-thietbi.png" data-name="Thêm 1 thiết bị" data-price="30.000đ" style="margin-left:8px;font-weight:700">Xem QR</a><br><span class="note">Dùng trên nhiều máy (ví dụ máy ở văn phòng và máy ở nhà).</span></div>
-    <ul class="included">
-      <li>Tải hóa đơn XML/PDF hàng loạt</li>
-      <li>Tra cứu MST hàng loạt</li>
-      <li>Tờ khai &amp; giấy nộp tiền</li>
-      <li>Xuất Excel tổng hợp, chi tiết</li>
-      <li>Quản lý không giới hạn MST</li>
-      <li>Hỗ trợ qua nhóm Zalo</li>
-    </ul>
+    <p class="addon">Dùng thêm máy (ở cơ quan và ở nhà): 30.000đ mỗi thiết bị. <button type="button" class="buy" data-qr="assets/qr-thietbi.png" data-name="Thêm 1 thiết bị" data-price="30.000đ">Mua thêm thiết bị</button></p>
+
+    <div class="freebar">
+      <p><b>Chưa muốn trả tiền?</b> Đăng ký mới được dùng đủ tính năng PRO trong 30 ngày. Hết hạn, phần mềm chuyển về gói Free, dữ liệu trên máy bạn vẫn còn nguyên.</p>
+      <a class="btn btn-primary" href="#tai-ve">Tải Peqqa</a>
+    </div>
+
+    <div class="compare"><table>
+      <thead><tr><th scope="col">Việc cần làm</th><th scope="col">Free, 0đ</th><th scope="col">PRO</th></tr></thead>
+      <tbody>
+        <tr><td>Quản lý không giới hạn MST</td><td class="y">Có</td><td class="y">Có</td></tr>
+        <tr><td>Tải XML hàng loạt</td><td class="y">Có</td><td class="y">Có</td></tr>
+        <tr><td>Bảng kê Excel tổng hợp, PDF mẫu trống đồng</td><td class="y">Có</td><td class="y">Có</td></tr>
+        <tr><td>Danh sách hóa đơn bị thay thế</td><td class="y">Có</td><td class="y">Có</td></tr>
+        <tr><td>Dựng XML từ PDF hoặc TXT, đồng bộ dữ liệu</td><td class="y">Có</td><td class="y">Có</td></tr>
+        <tr><td>Bảng kê chi tiết mặt hàng, gộp bảng kê</td><td class="n">Không</td><td class="y">Có</td></tr>
+        <tr><td>Xem PDF từng tờ, chuỗi hóa đơn liên quan, dựng XML từ dữ liệu chi tiết</td><td class="n">Không</td><td class="y">Có</td></tr>
+        <tr><td>PDF gốc nhà cung cấp, đổi tên file bằng OCR</td><td class="n">Không</td><td class="y">Có</td></tr>
+        <tr><td>Soát MST và cảnh báo rủi ro hàng loạt</td><td class="n">Không</td><td class="y">Có</td></tr>
+        <tr><td>Tờ khai, giấy nộp tiền, thông báo thuế</td><td class="n">Không</td><td class="y">Có</td></tr>
+        <tr><td>Sao kê 7 ngân hàng, xuất MISA/NIBOT</td><td class="n">Không</td><td class="y">Có</td></tr>
+        <tr><td>Lên tờ khai 01/GTGT và phụ lục giảm thuế</td><td class="n">Không</td><td class="y">Có</td></tr>
+      </tbody>
+    </table></div>
   </div>
 </section>
 
-<!-- DOWNLOAD -->
-<section class="alt" id="tai-ve">
+<section class="alt">
   <div class="wrap">
-    <h2>Tải về &amp; cài đặt</h2>
-    <p class="sub">Bốn bước là dùng được.</p>
-    <ol class="steps">
-      <li><h3>Tải phần mềm</h3><p>Bấm nút bên dưới để tải bản mới nhất.</p></li>
-      <li><h3>Giải nén / mở file</h3><p>Nếu tải về là file .zip, giải nén vào một thư mục cố định (không giải nén trong thư mục tạm). Mở file chương trình để chạy.</p></li>
-      <li><h3>Nhập tài khoản</h3><p>Vào tab “Đăng nhập MST”, nhập MST và mật khẩu của các công ty bạn quản lý, chọn loại DN hoặc HKD.</p></li>
-      <li><h3>Kích hoạt</h3><p>Chuyển khoản theo gói bạn chọn, nhắn Zalo kèm ảnh chuyển khoản để được kích hoạt.</p></li>
-    </ol>
-    <div class="dl-box">
-      <a class="btn btn-primary" id="dl-btn" href="https://github.com/ducminhng12-blip/ccmscnnk/releases/download/2.1.38/PeqqaSetup.exe">Tải Peqqa</a>
-      <p class="req">Yêu cầu: Windows 7 trở lên · Kết nối Internet</p>
-      <p style="margin-top:18px"><button type="button" class="btn btn-plugin plugin-open">🔄 Plugin đồng bộ XML (tùy chọn)</button></p>
+    <h2>Dữ liệu khách hàng là chuyện nghiêm túc</h2>
+    <p class="sub">Đến đây con heo thôi đùa.</p>
+    <div class="trust">
+      <div><h3>Dữ liệu nằm trên máy bạn</h3><p>Hóa đơn và sao kê được lưu, xử lý trên máy tính của bạn. XML chỉ được đưa lên đám mây khi bạn tự cài plugin đồng bộ.</p></div>
+      <div><h3>Mật khẩu được mã hóa</h3><p>Mật khẩu cổng Thuế được mã hóa bằng Windows DPAPI và chỉ dùng để đăng nhập cổng của cơ quan thuế.</p></div>
+      <div><h3>Công cụ độc lập</h3><p>Peqqa không phải phần mềm của cơ quan thuế. Phần mềm thao tác trên cổng chính thức bằng chính tài khoản của bạn.</p></div>
+      <div><h3>Bạn là người duyệt cuối</h3><p>Peqqa làm phần lặp đi lặp lại. Định khoản, tờ khai và quyết định nộp vẫn do bạn kiểm tra.</p></div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
+<section id="tai-ve">
+  <div class="wrap getgrid">
+    <div>
+      <h2>Bốn bước, làm được ngay hôm nay</h2>
+      <div style="height:20px"></div>
+      <ol class="steps">
+        <li><div><h3>Tải bộ cài</h3><p>Bấm nút bên dưới để tải PeqqaSetup.exe.</p></div></li>
+        <li><div><h3>Cài và mở Peqqa</h3><p>Nếu Windows cảnh báo, bấm “Thông tin thêm” rồi “Vẫn chạy”. Chỉ làm vậy với file tải từ trang này.</p></div></li>
+        <li><div><h3>Đăng ký tài khoản</h3><p>Bạn được dùng đủ tính năng PRO trong 30 ngày.</p></div></li>
+        <li><div><h3>Thêm MST và chạy</h3><p>Nhập MST, mật khẩu cổng Thuế, chọn kỳ rồi để Peqqa làm việc.</p></div></li>
+      </ol>
+      <div class="cta">
+        <a class="btn btn-primary" id="dl-btn" href="https://github.com/ducminhng12-blip/ccmscnnk/releases/download/2.1.48/PeqqaSetup.exe">Tải Peqqa 2.1.48</a>
+        <button type="button" class="btn btn-ghost plugin-open">Plugin đồng bộ XML</button>
+      </div>
+      <p class="req">Windows 7 trở lên, có kết nối Internet. Dung lượng khoảng 156 MB.</p>
+    </div>
+    <figure class="video">
+      <iframe src="https://www.youtube.com/embed/8UslmsWnrj0?rel=0&playsinline=1" title="Video về Peqqa" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+      <figcaption>Xem Peqqa chạy thực tế</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="alt" id="cong-cu">
+  <div class="wrap">
+    <h2>Tặng thêm hơn 50 công cụ miễn phí</h2>
+    <p class="sub">Cho kế toán, thuế, nhân sự và bán hàng. Mở trên trình duyệt hoặc tải về máy.</p>
+    <div class="tgrid" id="free-tools"></div>
+    <p class="center" style="margin:34px 0 0"><a class="btn btn-ghost" href="cong-cu-mien-phi.html">Xem tất cả công cụ</a></p>
+  </div>
+</section>
+
 <section id="hoi-dap">
   <div class="wrap">
-    <h2>Câu hỏi thường gặp</h2>
-    <div style="height:28px"></div>
+    <h2 class="center">Hỏi trước khi cài</h2>
+    <div style="height:22px"></div>
     <div class="faq">
-      <details><summary>Windows hoặc phần mềm diệt virus báo cảnh báo khi mở file thì sao?</summary>
-        <p>Phần mềm nhỏ, phát hành độc lập nên chưa có chữ ký số, vì vậy Windows SmartScreen hoặc phần mềm diệt virus đôi khi hiện cảnh báo “không nhận ra ứng dụng”. Cách xử lý:</p>
+      <details><summary>Có giới hạn số công ty hay số hóa đơn không?</summary><p>Không. Giá tính theo thời gian sử dụng và số thiết bị, không tính theo MST hay số tờ hóa đơn. Tốc độ tải vẫn phụ thuộc cổng Thuế.</p></details>
+      <details><summary>Sao rẻ vậy, có phí ẩn không?</summary><p>Giá trên bảng là giá bạn trả cho gói đó. Khoản cộng thêm duy nhất bạn có thể chọn là 30.000đ cho mỗi thiết bị dùng thêm.</p></details>
+      <details><summary>Hết 30 ngày dùng thử thì sao?</summary><p>Phần mềm chuyển về gói Free, không khóa. Dữ liệu đã tải vẫn nằm trên máy bạn. Cần tính năng PRO thì mua gói.</p></details>
+      <details><summary>Thanh toán và kích hoạt thế nào?</summary><p>Trong phần mềm, chọn gói và quét VietQR để được kích hoạt tự động. Nếu quét mã trên trang web này, hãy gửi ảnh chuyển khoản kèm tên đăng nhập qua Zalo 0563520805.</p></details>
+      <details><summary>Windows hoặc phần mềm diệt virus cảnh báo khi mở file?</summary>
+        <p>Chữ ký số của Peqqa hiện là chứng thư do Peqqa tự cấp, nên Windows SmartScreen hoặc phần mềm diệt virus đôi khi vẫn cảnh báo.</p>
         <ul>
-          <li>Windows SmartScreen: bấm <b>Thông tin thêm (More info)</b> rồi <b>Vẫn chạy (Run anyway)</b>.</li>
-          <li>Phần mềm diệt virus (Windows Defender, v.v.): thêm thư mục chứa Peqqa vào danh sách ngoại lệ (Exclusions) rồi tải/giải nén lại nếu file bị chuyển vào mục cách ly.</li>
-          <li>Chỉ tải phần mềm từ trang chính thức của Peqqa.</li>
+          <li>SmartScreen: bấm “Thông tin thêm (More info)” rồi “Vẫn chạy (Run anyway)”.</li>
+          <li>Phần mềm diệt virus: nếu file bị cách ly, thêm thư mục Peqqa vào danh sách ngoại lệ rồi tải lại.</li>
+          <li>Chỉ làm các bước trên với file tải từ trang chính thức này. Còn băn khoăn, hãy hỏi trong nhóm Zalo trước.</li>
         </ul>
       </details>
-      <details><summary>Mật khẩu của tôi có bị gửi đi đâu không?</summary>
-        <p>Phần mềm chạy trên máy của bạn và không gửi mật khẩu về đâu. Thông tin đăng nhập chỉ được dùng để bạn đăng nhập vào các cổng của cơ quan thuế.</p></details>
-      <details><summary>Peqqa có phải phần mềm của cơ quan thuế không?</summary>
-        <p>Không. Peqqa là công cụ hỗ trợ độc lập, giúp thao tác hàng loạt trên các cổng tra cứu công khai và cổng dịch vụ của cơ quan thuế bằng chính tài khoản của bạn. Peqqa không phải sản phẩm của cơ quan thuế và không thay thế các cổng chính thức.</p></details>
-      <details><summary>Có giới hạn số MST không?</summary>
-        <p>Không giới hạn. Một mức phí cho toàn bộ chức năng, không phải nâng gói khi tăng số MST.</p></details>
-      <details><summary>Phân biệt DN và HKD như thế nào?</summary>
-        <p>Trong tab “Đăng nhập MST”, mỗi dòng có cột “Loại” để chọn DN hoặc HKD. Khi sang tab Tờ khai &amp; GNT, chọn MST nào, phần mềm dùng đúng phiên đăng nhập của MST đó và chỉ hiện các loại tra cứu phù hợp.</p></details>
-      <details><summary>Tải hóa đơn PDF gốc có hỗ trợ mọi nhà cung cấp không?</summary>
-        <p>Chưa. Danh sách nhà cung cấp hóa đơn được mở rộng dần. Nếu nhà cung cấp của bạn chưa có, hãy gửi link trang tra cứu và một file XML mẫu qua Zalo để được bổ sung.</p></details>
-      <details><summary>Thanh toán và kích hoạt như thế nào?</summary>
-        <p>Chọn gói, chuyển khoản theo thông tin được cung cấp qua Zalo, nhắn Zalo kèm ảnh chuyển khoản. Bạn sẽ được kích hoạt sau khi xác nhận.</p></details>
-      <details><summary>Hết hạn thì sao? Gia hạn thế nào?</summary>
-        <p>Dữ liệu và tài khoản bạn đã lưu trên máy vẫn còn. Muốn dùng tiếp, chọn gói và thanh toán lại theo cách trên.</p></details>
-      <details><summary>Dùng được trên mấy máy?</summary>
-        <p>Mặc định 1 thiết bị. Muốn dùng thêm máy, thêm 30.000đ cho mỗi thiết bị.</p></details>
-      <details><summary>Phần mềm báo lỗi hoặc không tải được hóa đơn?</summary>
-        <p>Kiểm tra kết nối mạng và thử đăng nhập lại MST đó. Nếu vẫn lỗi, chụp màn hình thông báo (nhớ che thông tin nhạy cảm) và gửi vào nhóm Zalo hỗ trợ để được xử lý.</p></details>
+      <details><summary>Mật khẩu của tôi có bị gửi đi đâu không?</summary><p>Phần mềm chạy trên máy của bạn và không gửi mật khẩu về máy chủ của Peqqa. Mật khẩu chỉ dùng để bạn đăng nhập cổng của cơ quan thuế.</p></details>
+      <details><summary>Peqqa có phải phần mềm của cơ quan thuế không?</summary><p>Không. Đây là công cụ hỗ trợ độc lập và không thay thế các cổng chính thức.</p></details>
+      <details><summary>Ngân hàng của công ty tôi chưa có trong danh sách?</summary><p>Gửi file sao kê mẫu ngay trong phần mềm (nhớ che thông tin nhạy cảm) để được bổ sung.</p></details>
+      <details><summary>Nhà cung cấp hóa đơn của tôi chưa tải được PDF gốc?</summary><p>Danh sách được mở rộng dần. Gửi đường dẫn tra cứu và một file XML mẫu qua Zalo để được hỗ trợ.</p></details>
+      <details><summary>Phần mềm báo lỗi hoặc không tải được hóa đơn?</summary><p>Kiểm tra mạng và đăng nhập lại MST đó. Nếu vẫn lỗi, chụp màn hình thông báo (che thông tin nhạy cảm) và gửi vào nhóm Zalo.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="alt contact" id="lien-he">
+<section class="final" id="lien-he">
   <div class="wrap">
-    <h2>Mua &amp; liên hệ hỗ trợ</h2>
-    <p class="sub">Nhắn Zalo để chọn gói, nhận thông tin chuyển khoản và được kích hoạt.</p>
-    <div class="pay card">
-      <strong>Cách mua</strong>
-      <ol>
-        <li>Chọn gói ở mục Bảng giá.</li>
-        <li>Nhắn Zalo <b>0563520805</b> để nhận thông tin chuyển khoản (hoặc mã QR).</li>
-        <li>Chuyển khoản, gửi ảnh xác nhận qua Zalo.</li>
-        <li>Nhận kích hoạt và bắt đầu dùng.</li>
-      </ol>
-      <img class="qr" id="qr" src="assets/qr.png" alt="Mã QR chuyển khoản" onload="this.style.display='block'" onerror="this.remove()">
-    </div>
+    <h2>Kỳ khai tới, thử để máy làm trước</h2>
+    <p>30 ngày dùng đủ tính năng là đủ để bạn chạy thử với dữ liệu thật của mình.</p>
     <div class="cta">
-      <a class="btn btn-zalo" href="https://zalo.me/0563520805" target="_blank" rel="noopener">💬 Zalo: 0563 520 805</a>
-      <a class="btn btn-ghost" href="https://zalo.me/g/7cowrxkr8omndvmjao0z" target="_blank" rel="noopener">👥 Vào nhóm hỗ trợ Zalo</a>
+      <a class="btn btn-primary" href="#tai-ve">Tải miễn phí</a>
+      <a class="btn btn-zalo" href="https://zalo.me/0563520805" target="_blank" rel="noopener">Zalo 0563 520 805</a>
     </div>
+    <p class="small">Cần hỏi cách dùng? <a href="https://zalo.me/g/7cowrxkr8omndvmjao0z" target="_blank" rel="noopener">Vào nhóm Zalo hỗ trợ</a></p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="disc"><strong>Lưu ý:</strong> Peqqa là công cụ hỗ trợ độc lập, không phải sản phẩm của cơ quan thuế. Người dùng chịu trách nhiệm về tài khoản và dữ liệu thuế của mình, và nên đối chiếu kết quả với cổng chính thức khi cần.</p>
-    <p class="copy">© <span id="y"></span> Peqqa · Phát hành bởi Anh kế toán ngoan ngoãn</p>
+    <p class="slogan">Tôi tài giỏi, bạn cũng tạm.</p>
+    <p>Peqqa là công cụ hỗ trợ độc lập, không phải sản phẩm của cơ quan thuế. Người dùng chịu trách nhiệm về tài khoản và dữ liệu thuế của mình, và nên đối chiếu kết quả với cổng chính thức khi cần.</p>
+    <p>© <span id="y"></span> Peqqa. Phát hành bởi Anh kế toán ngoan ngoãn.</p>
   </div>
 </footer>
 
-<div id="qrbox" role="dialog" aria-label="Mã QR thanh toán">
-  <div class="qrcard">
-    <button type="button" id="qrclose" aria-label="Đóng">×</button>
+<div class="dock">
+  <a class="btn btn-primary" href="#tai-ve">Tải miễn phí</a>
+  <a class="btn btn-zalo" href="https://zalo.me/0563520805" target="_blank" rel="noopener">Zalo</a>
+</div>
+
+<div class="modal" id="qrbox" role="dialog" aria-modal="true" aria-labelledby="qrname">
+  <div class="box">
+    <button type="button" class="x" aria-label="Đóng">×</button>
     <h3 id="qrname"></h3>
     <div class="qrprice" id="qrprice"></div>
     <img id="qrimg" alt="Mã QR chuyển khoản">
-    <p id="qrmiss" style="display:none">Chưa có mã QR cho gói này. Nhắn Zalo <b>0563520805</b> để nhận thông tin chuyển khoản.</p>
-    <p class="note">Sau khi chuyển khoản, gửi ảnh xác nhận qua Zalo để được kích hoạt.</p>
-    <a class="btn btn-zalo" href="https://zalo.me/0563520805" target="_blank" rel="noopener">💬 Nhắn Zalo xác nhận</a>
+    <p id="qrmiss" hidden>Chưa tải được mã QR. Nhắn Zalo <b>0563520805</b> để nhận thông tin chuyển khoản.</p>
+    <p class="note">Chuyển khoản xong, gửi ảnh xác nhận kèm tên đăng nhập Peqqa qua Zalo để được kích hoạt.</p>
+    <a class="btn btn-zalo" href="https://zalo.me/0563520805" target="_blank" rel="noopener">Nhắn Zalo xác nhận</a>
   </div>
 </div>
-<div id="plugbox" role="dialog" aria-modal="true" aria-labelledby="plugtitle">
-  <div class="plugcard">
-    <button type="button" id="plugclose" aria-label="Đóng">×</button>
-    <h3 id="plugtitle">Plugin đồng bộ XML</h3>
-    <span class="opt">Tùy chọn – không bắt buộc</span>
-    <p class="plead">Lưu file XML hóa đơn lên máy chủ và tải ngược về máy khi bạn cần.</p>
 
-    <h4>Plugin giúp bạn điều gì?</h4>
+<div class="modal" id="plugbox" role="dialog" aria-modal="true" aria-labelledby="plugtitle">
+  <div class="box">
+    <button type="button" class="x" aria-label="Đóng">×</button>
+    <h3 id="plugtitle">Plugin đồng bộ XML (tùy chọn)</h3>
+    <p>Lưu thêm một bản XML hóa đơn trên đám mây. Muốn plugin tự tải hóa đơn mỗi ngày thì bật trong phần Cài đặt.</p>
     <ul>
-      <li><b>Máy nhẹ hơn.</b> File XML được lưu trên máy chủ, không phải chất đầy ổ đĩa của bạn.</li>
-      <li><b>Lấy XML nhanh.</b> Hệ thống đã tự động tải XML mỗi ngày, nên khi cần bạn chỉ việc tải về máy.</li>
+      <li><b>Đổi máy đỡ cực:</b> kéo XML về từ đám mây thay vì tải lại từ cổng Thuế.</li>
+      <li><b>Đỡ đầy ổ đĩa:</b> cần kỳ nào thì tải về kỳ đó.</li>
     </ul>
-
-    <h4>Trước khi dùng, bạn cần có</h4>
-    <ul class="need">
-      <li>Peqqa bản desktop đã cài trên máy.</li>
-      <li>Đã đăng nhập tài khoản và mật khẩu HDDT (hóa đơn điện tử) trong Peqqa.</li>
-    </ul>
-
-    <p class="pnote">Plugin này không bắt buộc. Bạn không cài thì vẫn dùng Peqqa bình thường.</p>
-
-    <div class="pact">
-      <a class="btn btn-primary" id="plug-dl" href="https://github.com/ducminhng12-blip/ccmscnnk/releases/download/Plugin/PeqqaXmlSync.exe" rel="noopener" download>⬇ Tải xuống</a>
-    </div>
-    <p class="psmall">Nếu Windows báo cảnh báo, xem mục <a href="#hoi-dap" id="plug-faq">Câu hỏi thường gặp</a>.</p>
+    <p><b>Trước khi cài, bạn nên biết:</b> file XML sẽ được gửi lên hạ tầng Cloudflare và kho lưu trữ riêng trên Telegram. Bạn không cần tài khoản Telegram. Không cài plugin thì Peqqa vẫn dùng bình thường.</p>
+    <p class="note">Cần có Peqqa đã cài và đã đăng nhập tài khoản hóa đơn điện tử.</p>
+    <a class="btn btn-primary" id="plug-dl" href="https://github.com/ducminhng12-blip/ccmscnnk/releases/download/Plugin/PeqqaXmlSync.exe" rel="noopener" download>Tải plugin</a>
   </div>
 </div>
-<div id="lightbox" role="dialog" aria-label="Xem ảnh lớn"><img alt=""></div>
-<script>
-document.getElementById('y').textContent = new Date().getFullYear();
-const lb = document.getElementById('lightbox'), lbi = lb.querySelector('img');
-document.querySelectorAll('.shot img').forEach(i => i.addEventListener('click', () => { lbi.src = i.src; lb.classList.add('on'); }));
-lb.addEventListener('click', () => lb.classList.remove('on'));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
-const qb=document.getElementById('qrbox'),qi=document.getElementById('qrimg'),qm=document.getElementById('qrmiss');
-function openQr(el){document.getElementById('qrname').textContent=el.dataset.name;document.getElementById('qrprice').textContent=el.dataset.price;
-  qm.style.display='none';qi.style.display='block';qi.src=el.dataset.qr;qb.classList.add('on');}
-qi.addEventListener('error',()=>{qi.style.display='none';qm.style.display='block';});
-document.querySelectorAll('.plan a[data-qr], .qr-open').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openQr(a);}));
-document.getElementById('qrclose').addEventListener('click',()=>qb.classList.remove('on'));
-qb.addEventListener('click',e=>{if(e.target===qb)qb.classList.remove('on');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')qb.classList.remove('on');});
-</script>
+
+<div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn"><img alt=""></div>
 
 <script>
 (function(){
-  var box=document.getElementById('plugbox'),closeBtn=document.getElementById('plugclose'),last=null;
-  function open(e){last=e.currentTarget;box.classList.add('on');closeBtn.focus();}
-  function close(){box.classList.remove('on');if(last)last.focus();}
-  document.querySelectorAll('.plugin-open').forEach(function(b){b.addEventListener('click',open);});
-  closeBtn.addEventListener('click',close);
-  box.addEventListener('click',function(e){if(e.target===box)close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close();});
-  document.getElementById('plug-faq').addEventListener('click',function(){box.classList.remove('on');});
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  $('#y').textContent=new Date().getFullYear();
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // menu điện thoại
+  var burger=$('#burger'),menu=$('#menu');
+  function setMenu(o){menu.classList.toggle('on',o);burger.setAttribute('aria-expanded',o)}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('on'))});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+
+  // mô phỏng chạy lô
+  var data=[['1506','Nhà cung cấp A','1.209.600'],['1102','Nhà cung cấp B','421.200'],['162','Nhà cung cấp C','1.269.600'],['362','Nhà cung cấp D','2.565.000'],['494','Nhà cung cấp E','510.002',1],['110','Nhà cung cấp F','43.740.000'],['64','Nhà cung cấp G','3.693.600'],['602','Nhà cung cấp H','4.999.995']];
+  var rows=$('#rows'),stamp=$('#stamp'),timer;
+  function row(d){var li=document.createElement('li');if(d[3])li.className='risk';
+    li.innerHTML='<b>'+d[0]+'</b><span>'+d[1]+'</span><span class="amt">'+d[2]+'</span><span class="tagk'+(d[3]?' warn">Ngừng hoạt động':'">Đã tải')+'</span>';
+    rows.insertBefore(li,rows.firstChild);while(rows.children.length>6)rows.removeChild(rows.lastChild)}
+  function set(i){var n=Math.round(86*i/data.length);$('#p-num').textContent=n+'/86';$('#p-bar').style.width=(100*i/data.length)+'%';
+    $('#p-label').textContent=i===data.length?'Xong, có 1 người bán cần xem lại':'Đang tải';if(i===data.length)stamp.classList.add('on')}
+  function run(){clearInterval(timer);rows.innerHTML='';stamp.classList.remove('on');void stamp.offsetWidth;
+    if(still){data.slice().reverse().sort(function(a,b){return (a[3]?1:0)-(b[3]?1:0)}).forEach(row);set(data.length);return}
+    var i=0;set(0);timer=setInterval(function(){row(data[i]);i++;set(i);if(i===data.length)clearInterval(timer)},520)}
+  $('#replay').addEventListener('click',run);run();
+
+  // bảng đánh dấu nỗi đau
+  var boxes=$$('.pain input');
+  function score(){var n=boxes.filter(function(b){return b.checked}).length;$('#q-n').textContent=n;
+    $('#q-msg').textContent=n===0?'Đánh dấu thử đi. Con heo đang chờ.':n<3?'Vẫn còn cứu được buổi tối của bạn.':n<5?'Đến lúc bớt làm tay rồi đấy.':'Đủ cả 5. Con heo nhìn bạn đầy thương cảm.'}
+  boxes.forEach(function(b){b.addEventListener('change',score)});score();
+
+  // tab tính năng
+  var tabs=$$('[role=tab]');
+  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus();e.preventDefault()})});
+
+  // máy tính chi phí
+  var mst=$('#c-mst'),cur=$('#c-cur');
+  function vnd(v){return Math.round(v).toLocaleString('vi-VN')+'đ'}
+  function calc(){var n=+mst.value,p=+cur.value;$('#c-n').textContent=n;$('#c-each').textContent=vnd(120000/n);
+    var out=$('#c-save');
+    if(p>0){var now=p*n,diff=now-120000;out.textContent='Theo số bạn nhập, hiện bạn trả '+vnd(now)+' một năm'+(diff>0?', chênh '+vnd(diff)+' so với Peqqa PRO trên 1 máy.':'.')}else out.textContent=''}
+  mst.addEventListener('input',calc);cur.addEventListener('input',calc);calc();
+
+  // hộp thoại
+  var last=null;
+  function open(box){last=document.activeElement;box.classList.add('on');var x=box.querySelector('.x');if(x)x.focus()}
+  function close(){var had=$('.modal.on');if(!had)return;had.classList.remove('on');if(last)last.focus()}
+  $$('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x')||m.id==='lightbox')close()})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();setMenu(false)}});
+  var qi=$('#qrimg'),qm=$('#qrmiss');
+  qi.addEventListener('error',function(){qi.style.display='none';qm.hidden=false});
+  $$('.buy').forEach(function(b){b.addEventListener('click',function(){$('#qrname').textContent=b.dataset.name;$('#qrprice').textContent=b.dataset.price;qm.hidden=true;qi.style.display='block';qi.src=b.dataset.qr;open($('#qrbox'))})});
+  $$('.plugin-open').forEach(function(b){b.addEventListener('click',function(){open($('#plugbox'))})});
+  $$('.shot button').forEach(function(b){b.addEventListener('click',function(){var lb=$('#lightbox'),i=b.querySelector('img');lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;open(lb)})});
 })();
 </script>
 <script src="cong-cu/danh-sach.js"></script>
