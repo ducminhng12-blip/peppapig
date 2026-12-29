@@ -222,6 +222,20 @@ header{position:sticky;top:0;z-index:30;background:var(--hero);color:var(--hero-
 .tbtns a.dl{color:var(--ink);border-color:var(--line)}
 .tbtns a.guide{flex:1.7}
 
+/* tạo mã QR */
+.qrgen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:start}
+.qrgen form,.qrout{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:26px}
+.qrgen form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.qrgen label{display:block;font-weight:700;font-size:.93rem}
+.qrgen input,.qrgen select{width:100%;margin-top:6px;font:600 1rem "Be Vietnam Pro",sans-serif;padding:11px 13px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.qrgen .full{grid-column:1/-1}
+.qrout{text-align:center}
+.qrout img{width:100%;max-width:300px;margin:0 auto 14px;background:#fff;border-radius:10px}
+.qrout .cta{justify-content:center;gap:12px}
+.qrout [hidden]{display:none}
+@media(max-width:780px){.qrgen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.qrgen form{grid-template-columns:minmax(0,1fr)}.qrgen form,.qrout{padding:18px 14px}}
+
 /* hỏi đáp */
 .faq{max-width:840px;margin:0 auto}
 details{border-bottom:2px solid var(--line)}
@@ -277,6 +291,7 @@ footer .slogan{font:800 1.5rem var(--display);color:#fff}
     <ul id="menu">
       <li><a href="#tinh-nang">Tính năng</a></li>
       <li><a href="#bang-gia">Bảng giá</a></li>
+      <li><a href="#tao-qr">Tạo mã QR</a></li>
       <li><a href="#cong-cu">Công cụ miễn phí</a></li>
       <li><a href="#tai-ve">Cài đặt</a></li>
       <li><a href="#hoi-dap">Hỏi đáp</a></li>
@@ -619,6 +634,35 @@ footer .slogan{font:800 1.5rem var(--display);color:#fff}
   </div>
 </section>
 
+<section id="tao-qr">
+  <div class="wrap">
+    <h2>Tạo mã QR chuyển khoản miễn phí</h2>
+    <p class="sub">Điền thông tin tài khoản, bấm tạo mã rồi tải ảnh về để gửi khách hoặc in ra.</p>
+    <div class="qrgen">
+      <form id="g-form" autocomplete="off">
+        <label class="full">Ngân hàng<select id="g-bank" required></select></label>
+        <label>Số tài khoản<input id="g-acc" required maxlength="19" pattern="[A-Za-z0-9]{4,19}" title="4 đến 19 chữ hoặc số, viết liền"></label>
+        <label>Tên chủ tài khoản<input id="g-name" maxlength="50" placeholder="Không bắt buộc"></label>
+        <label>Số tiền (đồng)<input id="g-amount" inputmode="numeric" maxlength="17" placeholder="Không bắt buộc"></label>
+        <label>Nội dung chuyển khoản<input id="g-info" maxlength="25" placeholder="Tối đa 25 ký tự"></label>
+        <button type="submit" class="btn btn-primary full">Tạo mã QR</button>
+        <p class="note full" style="margin:0">Thông tin bạn nhập được gửi đến dịch vụ img.vietqr.io để tạo ảnh.</p>
+      </form>
+      <div class="qrout" aria-live="polite">
+        <p class="note" id="g-msg">Mã QR sẽ hiện ở đây.</p>
+        <div id="g-res" hidden>
+          <img id="g-img" alt="Mã QR chuyển khoản vừa tạo">
+          <p class="note">Quét thử bằng app ngân hàng, kiểm tra tên người nhận trước khi gửi mã đi.</p>
+          <div class="cta">
+            <button type="button" class="btn btn-primary" id="g-dl">Tải ảnh</button>
+            <button type="button" class="btn btn-ghost" id="g-copy">Sao chép link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="cong-cu">
   <div class="wrap">
     <h2>Tặng thêm hơn 50 công cụ miễn phí</h2>
@@ -765,6 +809,45 @@ footer .slogan{font:800 1.5rem var(--display);color:#fff}
   $$('.buy').forEach(function(b){b.addEventListener('click',function(){$('#qrname').textContent=b.dataset.name;$('#qrprice').textContent=b.dataset.price;qm.hidden=true;qi.style.display='block';qi.src=b.dataset.qr;open($('#qrbox'))})});
   $$('.plugin-open').forEach(function(b){b.addEventListener('click',function(){open($('#plugbox'))})});
   $$('.shot button').forEach(function(b){b.addEventListener('click',function(){var lb=$('#lightbox'),i=b.querySelector('img');lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;open(lb)})});
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var sel=$('g-bank'),form=$('g-form'),img=$('g-img'),res=$('g-res'),msg=$('g-msg'),url='';
+  // danh sách dự phòng khi không lấy được từ VietQR
+  var BANKS=[['970436','Vietcombank'],['970415','VietinBank'],['970418','BIDV'],['970405','Agribank'],['970407','Techcombank'],['970422','MB Bank'],['970416','ACB'],['970432','VPBank'],['970403','Sacombank'],['970423','TPBank'],['970441','VIB'],['970443','SHB'],['970437','HDBank'],['970448','OCB'],['970426','MSB'],['970449','LPBank'],['970440','SeABank'],['970431','Eximbank']];
+  function fill(list){var keep=sel.value;sel.innerHTML='';sel.add(new Option('Chọn ngân hàng',''));list.forEach(function(b){sel.add(new Option(b[1],b[0]))});sel.value=keep}
+  fill(BANKS);
+  if(window.fetch)fetch('https://api.vietqr.io/v2/banks').then(function(r){return r.json()}).then(function(j){
+    var l=(j.data||[]).filter(function(b){return b.transferSupported}).map(function(b){return [b.bin,b.shortName]});
+    if(l.length)fill(l.sort(function(a,b){return a[1].localeCompare(b[1])}))}).catch(function(){});
+
+  function plain(s){return s.normalize?s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').trim():s.trim()}
+  $('g-amount').addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,13);this.value=v?Number(v).toLocaleString('vi-VN'):''});
+  // sửa thông tin thì ẩn mã cũ để không gửi nhầm
+  function reset(){url='';res.hidden=true;msg.hidden=false;msg.textContent='Mã QR sẽ hiện ở đây.'}
+  form.addEventListener('input',reset);form.addEventListener('change',reset);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();reset();
+    var q=[],amount=$('g-amount').value.replace(/\D/g,''),info=plain($('g-info').value),name=plain($('g-name').value).toUpperCase();
+    if(+amount>0)q.push('amount='+amount);
+    if(info)q.push('addInfo='+encodeURIComponent(info));
+    if(name)q.push('accountName='+encodeURIComponent(name));
+    url='https://img.vietqr.io/image/'+sel.value+'-'+encodeURIComponent($('g-acc').value)+'-compact2.png'+(q.length?'?'+q.join('&'):'');
+    msg.textContent='Đang tạo mã...';img.src=url;
+  });
+  img.addEventListener('load',function(){if(url){res.hidden=false;msg.hidden=true}});
+  img.addEventListener('error',function(){if(url){msg.hidden=false;msg.textContent='Chưa tạo được mã. Kiểm tra số tài khoản và kết nối mạng rồi thử lại.'}});
+  $('g-dl').addEventListener('click',function(){
+    fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QR-'+$('g-acc').value+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)
+    }).catch(function(){window.open(url,'_blank','noopener')});
+  });
+  $('g-copy').addEventListener('click',function(){
+    var b=this;function done(t){b.textContent=t;setTimeout(function(){b.textContent='Sao chép link'},1800)}
+    if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){done('Đã chép')},function(){prompt('Sao chép link:',url)});else prompt('Sao chép link:',url);
+  });
 })();
 </script>
 <script src="cong-cu/danh-sach.js"></script>
