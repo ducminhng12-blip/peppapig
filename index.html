@@ -644,7 +644,7 @@ footer .slogan{font:800 1.5rem var(--display);color:#fff}
         <label>Số tài khoản<input id="g-acc" required maxlength="19" pattern="[A-Za-z0-9]{4,19}" title="4 đến 19 chữ hoặc số, viết liền"></label>
         <label>Tên chủ tài khoản<input id="g-name" maxlength="50" placeholder="Không bắt buộc"></label>
         <label>Số tiền (đồng)<input id="g-amount" inputmode="numeric" maxlength="17" placeholder="Không bắt buộc"></label>
-        <label>Nội dung chuyển khoản<input id="g-info" maxlength="25" placeholder="Tối đa 25 ký tự"></label>
+        <label>Nội dung chuyển khoản<input id="g-info" maxlength="50" placeholder="Tối đa 50 ký tự"></label>
         <button type="submit" class="btn btn-primary full">Tạo mã QR</button>
         <p class="note full" style="margin:0">Thông tin bạn nhập được gửi đến dịch vụ img.vietqr.io để tạo ảnh.</p>
       </form>
@@ -814,7 +814,7 @@ footer .slogan{font:800 1.5rem var(--display);color:#fff}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var sel=$('g-bank'),form=$('g-form'),img=$('g-img'),res=$('g-res'),msg=$('g-msg'),url='';
+  var sel=$('g-bank'),form=$('g-form'),img=$('g-img'),res=$('g-res'),msg=$('g-msg'),url='',png='',file='';
   // danh sách dự phòng khi không lấy được từ VietQR
   var BANKS=[['970436','Vietcombank'],['970415','VietinBank'],['970418','BIDV'],['970405','Agribank'],['970407','Techcombank'],['970422','MB Bank'],['970416','ACB'],['970432','VPBank'],['970403','Sacombank'],['970423','TPBank'],['970441','VIB'],['970443','SHB'],['970437','HDBank'],['970448','OCB'],['970426','MSB'],['970449','LPBank'],['970440','SeABank'],['970431','Eximbank']];
   function fill(list){var keep=sel.value;sel.innerHTML='';sel.add(new Option('Chọn ngân hàng',''));list.forEach(function(b){sel.add(new Option(b[1],b[0]))});sel.value=keep}
@@ -834,15 +834,26 @@ footer .slogan{font:800 1.5rem var(--display);color:#fff}
     if(+amount>0)q.push('amount='+amount);
     if(info)q.push('addInfo='+encodeURIComponent(info));
     if(name)q.push('accountName='+encodeURIComponent(name));
-    url='https://img.vietqr.io/image/'+sel.value+'-'+encodeURIComponent($('g-acc').value)+'-compact2.png'+(q.length?'?'+q.join('&'):'');
-    msg.textContent='Đang tạo mã...';img.src=url;
+    url='https://img.vietqr.io/image/'+sel.value+'-'+encodeURIComponent($('g-acc').value)+'-print.png'+(q.length?'?'+q.join('&'):'');
+    msg.textContent='Đang tạo mã...';
+    var want=url,name_='QR-'+$('g-acc').value+'.png';
+    // đổi ảnh về PNG thật trước khi hiện, để kéo thả hay lưu đều ra file .png
+    fetch(want).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(toPng).then(function(b){
+      if(url!==want)return;
+      if(png)URL.revokeObjectURL(png);
+      png=URL.createObjectURL(b);file=name_;img.src=png;
+    }).catch(function(){if(url===want){png='';file=name_;img.src=want}});
   });
+  function toPng(blob){return new Promise(function(ok,fail){
+    var u=URL.createObjectURL(blob),m=new Image();
+    m.onload=function(){var c=document.createElement('canvas');c.width=m.naturalWidth;c.height=m.naturalHeight;c.getContext('2d').drawImage(m,0,0);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):fail()},'image/png')};
+    m.onerror=function(){URL.revokeObjectURL(u);fail()};m.src=u})}
   img.addEventListener('load',function(){if(url){res.hidden=false;msg.hidden=true}});
   img.addEventListener('error',function(){if(url){msg.hidden=false;msg.textContent='Chưa tạo được mã. Kiểm tra số tài khoản và kết nối mạng rồi thử lại.'}});
+  img.addEventListener('dragstart',function(e){if(png)e.dataTransfer.setData('DownloadURL','image/png:'+file+':'+png)});
   $('g-dl').addEventListener('click',function(){
-    fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
-      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QR-'+$('g-acc').value+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)
-    }).catch(function(){window.open(url,'_blank','noopener')});
+    if(!png){window.open(url,'_blank','noopener');return}
+    var a=document.createElement('a');a.href=png;a.download=file;document.body.appendChild(a);a.click();a.remove();
   });
   $('g-copy').addEventListener('click',function(){
     var b=this;function done(t){b.textContent=t;setTimeout(function(){b.textContent='Sao chép link'},1800)}
